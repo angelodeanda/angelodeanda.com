@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Second Brain | Angelo de Anda</title>
-<meta name="description" content="How I built and tested a Python context engine that helps an AI assistant recover project decisions, verify sources, and work within my permissions.">
+<meta name="description" content="I built Second Brain to give AI assistants access to my research methods, editorial judgment, and the evidence behind project decisions.">
 <link rel="canonical" href="https://angelodeanda.com/work/second-brain/">
 <meta property="og:url" content="https://angelodeanda.com/work/second-brain/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Angelo de Anda">
 <meta property="og:title" content="Second Brain | Angelo de Anda">
-<meta property="og:description" content="Inside Second Brain, my local system for carrying work between AI sessions.">
+<meta property="og:description" content="The knowledge architecture and Python software I developed to guide AI assistants across projects.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Second Brain | Angelo de Anda">
-<meta name="twitter:description" content="Inside Second Brain, my local system for carrying work between AI sessions.">
+<meta name="twitter:description" content="The knowledge architecture and Python software I developed to guide AI assistants across projects.">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -31,112 +31,39 @@
   <a class="back" href="../../">All work</a>
   <p class="kicker">Independent research and development · Context engineering</p>
   <h1 id="brain-title">Second Brain</h1>
-  <p class="dek">I used to start a new AI session by reconstructing the last one. I’d find the draft, explain which argument I’d dropped, and reopen the source that changed my mind. I wanted the next session to recover that history from the work itself.</p>
+  <p class="dek">Second Brain is a working environment I built for AI assistants on my computer. I documented how I investigate a claim, develop an argument, and make creative decisions, then wrote software that brings those methods into an assignment alongside the project’s history and my instructions.</p>
 </div>
-    <nav class="case-contents" aria-label="In this case"><ol><li><a href="#brain-environment">Which draft is current?</a></li><li><a href="#brain-resolution">How the engine selects context</a></li><li><a href="#brain-continuity">What survives a change</a></li><li><a href="#brain-host">Testing recovery and failure</a></li></ol></nav>
+    <nav class="case-contents" aria-label="In this case"><ol><li><a href="#brain-environment">Knowledge and judgment</a></li><li><a href="#brain-resolution">Context engineering</a></li><li><a href="#brain-host">Delegation and execution</a></li><li><a href="#brain-continuity">Evidence and revision</a></li></ol></nav>
   </div>
   
 <section class="reading-section" aria-labelledby="brain-environment">
-  <h2 id="brain-environment" tabindex="-1">Which draft is current?</h2>
+  <h2 id="brain-environment" tabindex="-1">Knowledge and judgment</h2>
   <div class="reading-copy">
-<p>An old draft often matches my request better than the current one. It still contains the exact words I’m asking about. A conversation summary can preserve the same mistake if I made the correction elsewhere. I needed a way to find the decision that settled the question, even when it contradicted the best search result.</p>
-<p>I studied how I moved between research, writing, and software projects. In each case I had to establish where the current work lived, which instructions applied, and what evidence supported the next decision. I designed Second Brain around those questions and used AI-assisted development to build and test a local Python engine.</p>
-</div>
-<figure class="essay-figure knowledge-environment">
-  <figcaption>The working environment behind an assignment</figcaption>
-  <div class="knowledge-map">
-    <div class="knowledge-sources">
-      <section>
-        <h3>Maintained knowledge</h3>
-        <p>Source documents, research notes, and references I can draw on across projects.</p>
-      </section>
-      <section>
-        <h3>Preferences and instructions</h3>
-        <p>The standards I apply to writing, decisions, and delegated work.</p>
-        <div class="knowledge-index"><strong>Installed preference graph</strong><span>Points to the approved passages for the assignment</span></div>
-      </section>
-      <section>
-        <h3>Project records</h3>
-        <p>Current drafts, prior decisions, and unfinished work stay with each project.</p>
-      </section>
-    </div>
-    <svg class="knowledge-traces knowledge-traces-wide" viewBox="0 0 780 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M130 0v14q0 12 20 12h220q20 0 20 13v29M390 0v68M650 0v14q0 12-20 12H410q-20 0-20 13m-6 22 6 7 6-7"/>
-    </svg>
-    <svg class="knowledge-traces knowledge-traces-narrow" viewBox="0 0 16 26" aria-hidden="true">
-      <path d="M8 0v23m-4-4 4 4 4-4"/>
-    </svg>
-    <div class="knowledge-host">
-      <strong>AI assistant</strong><span>Reads the relevant sources and establishes what the assignment requires.</span>
-    </div>
-    <div class="knowledge-action">
-      <div><strong>Tools and permissions</strong><span>Files and applications the assistant can use for this assignment</span></div>
-      <svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true">
-        <path d="M1 6h23m-5-4 5 4-5 4"/>
-      </svg>
-      <div><strong>Work and verification</strong><span>Review a source, revise a draft, or test a change and check the result</span></div>
-    </div>
-  </div>
-  <p class="plate-note">The same research method can serve several projects. Each project keeps its own decisions and evidence.</p>
-</figure><div class="reading-copy">
-<p id="brain-ownership">I installed a common entry point for assistants working across my computer. With access to my workspace, an assistant can start in one folder, use the engine to find the project responsible for a task, and open its instructions, working files, and decision records. That distinction matters here. The source for this page lives with my portfolio. The evidence for what the engine does lives with the software and its tests.</p>
+<p>An essay gives an AI assistant a sample of my writing. It rarely tells the assistant which explanations I considered and discarded during the research, or why I chose to withhold a detail until a particular point in the argument. Those decisions are often the most useful part of the work to carry into another project.</p>
+<p>In developing Second Brain, I studied the reasoning behind those choices. My research methods distinguish evidence consistent with several competing explanations from evidence that helps decide between them. In writing and design I’m interested in how the order of presentation shapes what a reader notices and what they can infer for themselves.</p>
+<p id="brain-ownership">A single document can contain an instruction to preserve a passage, my reasons for approving it, and a technique worth trying elsewhere. An assistant editing the original has to honor the instruction. An assistant working on a different piece needs the freedom to consider the technique and decide against it.</p>
 </div>
 </section>
 <section class="reading-section" aria-labelledby="brain-resolution">
-  <h2 id="brain-resolution" tabindex="-1">How the engine selects context</h2>
+  <h2 id="brain-resolution" tabindex="-1">Context engineering</h2>
   <div class="reading-copy">
-<p>I kept the original documents readable and built a separate index of approved passages. Each entry identifies the lines or sentences to retrieve, the authority they carry, and the conditions under which they apply. That lets me use a technique from an essay without turning every example in it into a standing instruction.</p>
-<p>The assistant interprets my request and identifies the work involved. A retrieval recipe gives the engine a starting set of requirements for that task. The engine follows links between records, checks conditions, and resolves required dependencies before offering optional material. Editing this page brings in my writing standards. Changing a file also requires checking which project owns it. Making a claim about my work requires checking the evidence.</p>
-</div><figure class="brain-figure graph-plate"><figcaption>Approval, dependencies, and source passages</figcaption><svg class="case-diagram diagram-wide" viewBox="0 0 1000 398" role="img" aria-label="Illustrative directed graph. A task recipe starts with Binding constraints and Governing instructions. An approved conditional edge can add an eligible scope when its condition holds. Each applicable record points to an exact source passage. A structural pointer only locates a declared module. Excluded material has no eligible path. An unresolved required dependency holds only the dependent operation."><defs><marker id="selection-wide-action" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-action arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-wide-blocked" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-blocked arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-wide-conditional" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-conditional arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-wide-reference" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-reference arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-wide-structural" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-structural arrow-tip" d="M1 1l7 4-7 4"/></marker></defs><g class="diagram-edges"><path class="edge-action" d="M150 166H196Q215 166 215 145V82Q215 64 232 64H267" marker-end="url(#selection-wide-action)"/><path class="edge-action" d="M150 166H267" marker-end="url(#selection-wide-action)"/><path class="edge-conditional" d="M305 177V240Q305 259 328 259H487" marker-end="url(#selection-wide-conditional)"/><path class="edge-reference" d="M337 64H651Q686 64 709 99H758" marker-end="url(#selection-wide-reference)"/><path class="edge-reference" d="M337 166H758" marker-end="url(#selection-wide-reference)"/><path class="edge-reference" d="M557 259H654Q684 259 708 233H758" marker-end="url(#selection-wide-reference)"/><path class="edge-structural" d="M294 177V333Q294 362 326 362H487" marker-end="url(#selection-wide-structural)"/><path class="edge-blocked" d="M316 177V207Q316 220 343 220H672Q696 220 696 246V362H742" marker-end="url(#selection-wide-blocked)"/></g><circle class="diagram-outline" cx="103" cy="166" r="47"/><text x="103" y="163" text-anchor="middle" class="diagram-label">Task recipe<tspan x="103" dy="19" class="diagram-detail">Starting set</tspan></text><path class="diagram-bracket" d="M273 49h8m-8 0v30m0 0h8M331 49h-8m8 0v30m0 0h-8M273 151h8m-8 0v30m0 0h8M331 151h-8m8 0v30m0 0h-8M493 244h8m-8 0v30m0 0h8M551 244h-8m8 0v30m0 0h-8"/><circle class="diagram-scope-node" cx="302" cy="64" r="5"/><circle class="diagram-scope-node" cx="302" cy="166" r="5"/><circle class="diagram-scope-node" cx="522" cy="259" r="5"/><text x="302" y="28" text-anchor="middle" class="diagram-label">Binding constraint</text><text x="302" y="128" text-anchor="middle" class="diagram-label">Governing instruction</text><text x="522" y="294" text-anchor="middle" class="diagram-label">Additional instruction</text><text x="362" y="250" text-anchor="start" class="diagram-note-text">If condition holds</text><text x="393" y="54" text-anchor="start" class="diagram-note-text">Exact source reference</text><path class="diagram-sheet" d="M758 58h201l13 13v203h-214zM959 58v13h13"/><text x="775" y="80" text-anchor="start" class="diagram-note-text">Approved passages</text><path class="diagram-highlight" d="M774 92h180v14H774zm0 67h180v14H774zm0 67h180v14H774z"/><path class="diagram-sheet-lines" d="M777 113h147m-147 12h108m-108 55h147m-147 12h97m-97 55h156m-156 12h113"/><path class="diagram-outline" d="m505 345 18 17-18 17-18-17z"/><text x="537" y="358" text-anchor="start" class="diagram-label">Source location<tspan x="537" dy="19" class="diagram-detail">Locator only</tspan></text><text x="352" y="352" text-anchor="start" class="diagram-note-text">Structural reference</text><path class="diagram-required-stop" d="M746 342v39m-5-39h10m-10 39h10"/><text x="762" y="358" text-anchor="start" class="diagram-label">Unresolved requirement<tspan x="762" dy="19" class="diagram-detail">Dependent step waits</tspan></text><path class="diagram-excluded" d="M41 301h201v56H41z"/><text x="55" y="324" text-anchor="start" class="diagram-label">Excluded material<tspan x="55" dy="19" class="diagram-detail">Kept out of retrieval</tspan></text></svg><svg class="case-diagram diagram-narrow" viewBox="0 0 352 619" role="img" aria-label="Illustrative directed graph. A task recipe starts with Binding constraints and Governing instructions. An approved conditional edge can add an eligible scope when its condition holds. Each applicable record points to an exact source passage. A structural pointer only locates a declared module. Excluded material has no eligible path. An unresolved required dependency holds only the dependent operation."><defs><marker id="selection-narrow-action" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-action arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-narrow-blocked" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-blocked arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-narrow-conditional" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-conditional arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-narrow-reference" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-reference arrow-tip" d="M1 1l7 4-7 4"/></marker><marker id="selection-narrow-structural" orient="auto" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5"><path class="edge-structural arrow-tip" d="M1 1l7 4-7 4"/></marker></defs><g class="diagram-edges"><path class="edge-action" d="M127 70H80V111" marker-end="url(#selection-narrow-action)"/><path class="edge-action" d="M225 70H269V111" marker-end="url(#selection-narrow-action)"/><path class="edge-reference" d="M80 157V244" marker-end="url(#selection-narrow-reference)"/><path class="edge-reference" d="M274 157V244" marker-end="url(#selection-narrow-reference)"/><path class="edge-conditional" d="M251 157V180H174V348H88V376" marker-end="url(#selection-narrow-conditional)"/><path class="edge-reference" d="M88 413V470" marker-end="url(#selection-narrow-reference)"/><path class="edge-structural" d="M318 144H342V389H318" marker-end="url(#selection-narrow-structural)"/><path class="edge-blocked" d="M239 157V170H188V463H208" marker-end="url(#selection-narrow-blocked)"/></g><rect class="diagram-outline" x="127" y="17" width="98" height="68" rx="33"/><text x="176" y="46" text-anchor="middle" class="diagram-label">Task recipe<tspan x="176" dy="19" class="diagram-detail">Starting set</tspan></text><rect class="diagram-outline" x="32" y="111" width="96" height="46" rx="2"/><rect class="diagram-outline" x="220" y="111" width="98" height="46" rx="2"/><text x="80" y="131" text-anchor="middle" class="diagram-label">Binding<tspan x="80" dy="19" class="diagram-detail">Constraint</tspan></text><text x="269" y="131" text-anchor="middle" class="diagram-label">Governing<tspan x="269" dy="19" class="diagram-detail">Instruction</tspan></text><path class="diagram-sheet" d="M24 244h109l13 13v61h-122zM133 244v13h13"/><path class="diagram-sheet" d="M201 244h109l13 13v61h-122zM310 244v13h13"/><path class="diagram-highlight" d="M35 286h96v10H35zm178 0h96v10h-96z"/><text x="35" y="274" text-anchor="start" class="diagram-note-text">Exact passage</text><text x="213" y="274" text-anchor="start" class="diagram-note-text">Exact passage</text><text x="26" y="343" text-anchor="start" class="diagram-note-text">If condition holds</text><rect class="diagram-outline" x="24" y="376" width="128" height="37" rx="2"/><text x="88" y="400" text-anchor="middle" class="diagram-label">Added rule</text><path class="diagram-sheet" d="M24 470h109l13 13v54h-122zM133 470v13h13"/><path class="diagram-highlight" d="M35 509h96v10H35z"/><text x="35" y="499" text-anchor="start" class="diagram-note-text">Exact passage</text><path class="diagram-outline" d="m306 377 12 12-12 12-12-12z"/><text x="202" y="420" text-anchor="start" class="diagram-label">Source location<tspan x="202" dy="19" class="diagram-detail">Locator only</tspan></text><path class="diagram-required-stop" d="M208 463h28"/><text x="201" y="488" text-anchor="start" class="diagram-label">Unresolved<tspan x="201" dy="19" class="diagram-detail">Required authority</tspan><tspan x="201" dy="19" class="diagram-detail">Dependent step waits</tspan></text><path class="diagram-excluded" d="M24 557h299v52H24z"/><text x="36" y="579" text-anchor="start" class="diagram-label">Excluded material<tspan x="36" dy="19" class="diagram-detail">Kept out of retrieval</tspan></text></svg><ul class="graph-key" aria-label="Illustrated relationships"><li><svg viewBox="0 0 26 4" class="diagram-edges" aria-hidden="true"><path class="edge-action" d="M1 2H25"/></svg>Required</li><li><svg viewBox="0 0 26 4" class="diagram-edges" aria-hidden="true"><path class="edge-conditional" d="M1 2H25"/></svg>Conditional</li><li><svg viewBox="0 0 26 4" class="diagram-edges" aria-hidden="true"><path class="edge-reference" d="M1 2H25"/></svg>Exact source reference</li><li><svg viewBox="0 0 26 4" class="diagram-edges" aria-hidden="true"><path class="edge-structural" d="M1 2H25"/></svg>Structural locator</li><li><svg viewBox="0 0 26 4" class="diagram-edges" aria-hidden="true"><path class="edge-blocked" d="M1 2H25"/></svg>Unresolved requirement</li></ul><p class="figure-note">A link can point to a document without making its contents binding. If a required instruction is missing, only the work that depends on it has to wait.</p></figure><div class="reading-copy">
-<p id="brain-integrity">I built two SHA-256 checks into retrieval. One compares the entire file with the approved revision. The other compares the text returned by the selector with the exact passage I approved. If either check fails, the engine withholds that passage.</p>
-</div>
-<figure class="essay-figure integrity-plate">
-  <figcaption>File and passage fingerprints</figcaption>
-  <div class="integrity-layout">
-    <div class="integrity-sheet">
-      <svg viewBox="0 0 164 154" class="source-drawing" aria-hidden="true">
-        <path class="source-outline" d="M21 9h89l31 31v105H21zM110 9v31h31"/>
-        <path class="source-lines" d="M35 53h63M35 64h89M35 106h89M35 117h73M35 128h53"/>
-        <path class="source-selection" d="M35 81h89M35 90h72"/>
-        <path class="source-bracket" d="M24 75h-9v22h9"/>
-      </svg>
-      <span>Maintained file</span>
-    </div>
-    <dl>
-      <div><dt>Whole-source fingerprint</dt><dd>Does the file match the version referenced by the package?</dd></div>
-      <div><dt>Selected-text fingerprint</dt><dd>Does the exact passage match the approved scope recorded for that revision?</dd></div>
-    </dl>
-  </div>
-  <p class="plate-note">A file can pass the first check while an incorrect line range fails the second.</p>
-</figure><div class="reading-copy">
-<p>For questions that need more depth, the engine searches reviewed material and ranks passages against both the question and the decision I’m trying to make. The assistant chooses which passages to inspect. In an essay, it can draw on one method to test a premise against contrary evidence and another to find the point where a reader has to supply a missing inference. The assistant judges whether either method fits the draft.</p>
-</div>
-</section>
-<section class="reading-section" aria-labelledby="brain-continuity">
-  <h2 id="brain-continuity" tabindex="-1">What survives a change</h2>
-  <div class="reading-copy">
-<p>Suppose a case study cites a test result. I can record the source, the claim it supports, and a second conclusion that depends on that claim. When the evidence changes, the engine can flag both conclusions for review. The assistant has to reopen the evidence and decide what still holds.</p>
-<p>I use the same distinction when deciding what to carry forward. A project record can preserve a correction and the reason for it. If a method worked well, a later session can check whether the conditions still apply before using it elsewhere.</p>
-</div>
-<figure class="essay-figure continuity-plate">
-  <figcaption>Where a correction belongs</figcaption>
-  <dl class="continuity-lanes">
-    <div><dt>Standing instructions</dt><dd><span>Current accepted revision</span><span class="lane-change">Separate approval for a change</span><span>Next accepted revision, if authorized</span></dd></div>
-    <div><dt>Project records</dt><dd><span>Evidence, draft, and open work</span><span class="lane-change">Authorized project update</span><span>State available to the next session</span></dd></div>
-  </dl>
-  <p class="plate-note">A decision about one draft stays with that project. Making it a rule for future work requires my approval.</p>
-</figure><div class="reading-copy">
-<p>My instructions also distinguish the decisions I delegate from the ones I reserve. For this portfolio, I authorized local edits and kept publication for myself. The assistant can plan the sequence, use a script to check every link, and open a browser to inspect the layout. The Python engine supplies context and checks records. The assistant chooses and operates the tools available in the session.</p>
+<p>I built an index that points to individual passages in the original documents. Each entry records the passage’s purpose, its authority, and the conditions under which it applies. I can preserve the full discussion of an editorial decision and give the assistant just the instruction it needs, with a reference to the discussion when the reasoning matters.</p>
+<p>I designed and developed the retrieval engine in Python with AI assistance. Once an assistant identifies the work involved, the engine selects a retrieval plan for each kind of work. It follows the links between required instructions, checks the conditions on those links, and verifies each passage against its source. A missing prerequisite holds up only the work that depends on it.</p>
+<p id="brain-integrity">A separate search ranks optional reading by its relevance to both the subject of the assignment and the decision in front of the assistant. On a research assignment, a search for ways to distinguish two competing explanations can bring up a method developed in an entirely different field. The assistant reads the relevant passage in context and evaluates whether the method transfers.</p>
 </div>
 </section>
 <section class="reading-section" aria-labelledby="brain-host">
-  <h2 id="brain-host" tabindex="-1">Testing recovery and failure</h2>
+  <h2 id="brain-host" tabindex="-1">Delegation and execution</h2>
   <div class="reading-copy">
-<p>One test starts a process that writes a file and then exits with an error. Retrying immediately risks repeating work that already finished. I designed a check that compares the file on disk with the original and intended versions. It distinguishes a completed write from an unchanged file, a missing file, or a version that matches neither. A partial write and someone else’s edit both need inspection before another attempt.</p>
-<p>I tested whether a fresh session could locate the right project, recover an earlier decision, and use it under changed conditions. I also tested whether restricted passages stayed out of general searches and whether the engine caught a changed source behind an indirect claim.</p>
-<p>In December 2026, the installed index covered 109 source documents. The tests establish what the engine retrieves, checks, and flags. They can’t establish that an assistant will draw the right conclusion. Second Brain runs on request, and the next session can recover only what I’ve recorded and given it access to.</p>
-</div><div class="reading-copy">
-<p>In <a href="../meteor/">Meteor Mortgage</a>, the same question comes up in a different setting. Which details belong in a standing office procedure, and which belong to a single conversation?</p>
+<p>I installed Second Brain across my workspace and registered the locations of my projects with the engine. An assistant with file access can start a session in one directory, locate a project elsewhere on disk, and recover its working files, decisions, and open issues. That history stays with the project when I change AI applications.</p>
+<p>My instructions distinguish the outcome I’ve asked for, the decisions I’ve delegated, and the actions that need separate approval. Within that scope the assistant plans the work, selects from the tools available in the session, and checks the result where it’s meant to be used. I also wrote procedures for interrupted work. When a tool reports an error after attempting a change, the assistant checks the actual state of the work before it decides whether to retry.</p>
+</div>
+</section>
+<section class="reading-section" aria-labelledby="brain-continuity">
+  <h2 id="brain-continuity" tabindex="-1">Evidence and revision</h2>
+  <div class="reading-copy">
+<p>I record findings with their sources, the conditions under which they hold, and the conclusions that depend on them. A later session can reconsider a finding in a different project without adopting it as a general rule. Changes to my standing instructions require my approval.</p>
+<p>To test reuse, I opened fresh sessions and changed the conditions under which an earlier finding had held. I also tested cases in which the evidence itself changed. When I removed a source, the engine flagged the claim it supported, followed the links through an intermediate claim, and identified a further conclusion that now needed review.</p>
 </div>
 </section>
   
